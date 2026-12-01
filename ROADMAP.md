@@ -1,32 +1,38 @@
-# AdaptiveMusic — 30-Day Development Roadmap
+# AdaptiveMusic — 30-Calendar-Day Development Roadmap
 
 Branch: `feat/milestone-1-core`  
-Schedule: **6 calendar weeks × 5 development days per week = 30 development days**
+Schedule: **30 calendar days · 7 days per week · ~60 minutes per day**  
+Remote: `origin` (`https://github.com/Yashsingh0607/AdaptiveMusic.git`)
 
-## Core Engineering & Evaluation Rules
-- Work **one development day at a time** with a small, independently testable deliverable and a meaningful conventional commit after code review, tests, lint checks, and Git diff inspection.
-- Keep **short-term session preferences** strictly separated from any future long-term user taste profile (only short-term preferences in Milestone 1).
-- Keep **feedback weights configurable** and compatible with future duration/completion-percentage modulation.
+## Daily Engineering & Git Rules
+- Work **one day at a time** (~60-minute scope) and wait for approval before starting the next day.
+- Update `ROADMAP.md` and `DEVELOPMENT_LOG.md` with each completed day.
+- Run `pytest`, `ruff check src tests`, and `ruff format --check src tests`, then inspect `git diff` before committing.
+- Create one meaningful conventional commit per completed day and push to GitHub.
+- Never create empty commits, rewrite history, or commit `.venv/`, secrets, or credentials.
+
+## Core Architecture & Evaluation Rules
+- Keep **short-term session preferences** strictly isolated from any future long-term user taste profile (short-term only in Milestone 1).
+- Keep **feedback weights configurable** and compatible with listening duration / completion-ratio scaling.
 - Keep `similarity`, `exploration`, and `diversity_penalty` **separately measurable** in recommendation score explanations.
-- Retain sufficient **recent event history** to support proper recency-based preference recalculation during drift.
+- Retain sufficient **recent event history** to support recency-based preference recalculation during preference drift.
 - Keep evaluation **unbiased**: compare against a non-adaptive baseline, never artificially tune the simulator to guarantee adaptive wins, and report actual results (including negative results).
-- Never commit `.venv/`, secrets, credentials, or unrelated files.
 
 ---
 
-## Week 1 (Days 1–5): Foundation, Domain Models & Synthetic Catalog
+## Week 1 (Days 1–7): Foundation, Track Models, Synthetic Catalog, Sessions & Feedback
 
-- [x] **Day 1 — Project Foundation, Config, Roadmap & Development Log**
+- [x] **Day 1 — Project Foundation, Config, Roadmap & Development Log** *(Commit: `6964ec9`)*
   - Deliverables: `pyproject.toml`, `.gitignore`, `README.md`, `src/adaptive_music/config.py`, package `__init__.py` markers, `ROADMAP.md`, `DEVELOPMENT_LOG.md`, `tests/unit/test_config.py`.
   - Acceptance & Tests: Config defaults, nested env overrides, and bounds validation pass in `pytest`; `ruff check` and `ruff format --check` pass.
   - Commit: `chore: establish project foundation, roadmap, and configuration`
 
-- [ ] **Day 2 — Core Audio Features & Track Domain Models**
+- [x] **Day 2 — Core Audio Features & Track Domain Models** *(Pending review & commit)*
   - Deliverables: `AudioFeatures` and `Track` in `src/adaptive_music/domain/models.py`; `tests/unit/test_domain_models.py`.
   - Acceptance & Tests: Musical bounds enforced (`tempo`, `0.0–1.0` audio attributes, `duration_seconds > 0`); invalid payloads rejected.
   - Commit: `feat(domain): add AudioFeatures and Track models with validation`
 
-- [ ] **Day 3 — Deterministic 200-Track Synthetic Catalog Generator**
+- [ ] **Day 3 — Deterministic 200-Track Synthetic Catalog Generator** *(Next)*
   - Deliverables: `src/adaptive_music/catalog/synthetic.py` (8 genre/mood clusters, correlated audio features, multiple artists, deterministic seed); `tests/unit/test_synthetic_catalog.py`.
   - Acceptance & Tests: Reproducible across runs, `200` unique tracks, realistic cluster distributions.
   - Commit: `feat(catalog): implement deterministic 200-track synthetic catalog`
@@ -41,10 +47,6 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Acceptance & Tests: Supports `like`, `complete`, `neutral_skip`, `early_skip`, `dislike` plus optional `listened_seconds` and `completion_ratio`.
   - Commit: `feat(domain): add feedback event schema and configurable weight resolution`
 
----
-
-## Week 2 (Days 6–10): Sessions, Feature Vectors & Similarity
-
 - [ ] **Day 6 — Short-Term Session State & Queue Item Schemas**
   - Deliverables: `ScoreBreakdown`, `QueueItem`, `SessionState` in `src/adaptive_music/domain/models.py`; `tests/unit/test_session_models.py`.
   - Acceptance & Tests: Separate score terms (`similarity`, `exploration`, `diversity_penalty`, `final_score`); short-term history isolated from any long-term user profile.
@@ -54,6 +56,10 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Deliverables: `SessionStore` in `src/adaptive_music/state/session_store.py`; `tests/unit/test_session_store.py`.
   - Acceptance & Tests: Session isolation, missing-session error handling, event history & recent artist tracking.
   - Commit: `feat(state): implement in-memory short-term session store`
+
+---
+
+## Week 2 (Days 8–14): Feature Vectors, Similarity, Content-Based Recommendations, Adaptive Preferences & Queue Ranking
 
 - [ ] **Day 8 — Continuous Audio Feature Normalization**
   - Deliverables: Continuous audio scaler in `src/adaptive_music/modeling/vectorizer.py`; `tests/unit/test_audio_scaling.py`.
@@ -69,10 +75,6 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Deliverables: `cosine_similarity` and `build_initial_taste_vector` in `src/adaptive_music/modeling/preference.py`; `tests/unit/test_similarity_and_seed.py`.
   - Acceptance & Tests: Exact unit-vector cosine similarity, seed genre/mood/track vector construction, safe empty-seed fallback.
   - Commit: `feat(modeling): add cosine similarity and seed taste vector builder`
-
----
-
-## Week 3 (Days 11–15): Content-Based Baseline, Adaptive Updates & Cooldown
 
 - [ ] **Day 11 — Baseline Content-Based Queue Ranker**
   - Deliverables: Initial `RecommenderEngine` in `src/adaptive_music/recommender/engine.py`; `tests/unit/test_baseline_recommender.py`.
@@ -90,18 +92,18 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Commit: `feat(modeling): modulate feedback weights using listening completion ratio`
 
 - [ ] **Day 14 — Live Feedback Wiring & Dynamic Queue Re-Ranking**
-  - Deliverables: Session feedback → preference update → dynamic queue re-ranking orchestration; `tests/unit/test_dynamic_reranking.py`.
+  - Deliverables: Session feedback -> preference update -> dynamic queue re-ranking orchestration; `tests/unit/test_dynamic_reranking.py`.
   - Acceptance & Tests: Likes shift upcoming queue toward liked cluster; early skips shift upcoming queue away.
   - Commit: `feat(recommender): wire live feedback updates to dynamic queue re-ranking`
+
+---
+
+## Week 3 (Days 15–21): Queue Optimization, Diversity, Exploration, Explanations & Preference Drift
 
 - [ ] **Day 15 — Artist Cooldown Enforcement**
   - Deliverables: Artist cooldown window across recent history and upcoming queue in `src/adaptive_music/recommender/engine.py`; `tests/unit/test_artist_cooldown.py`.
   - Acceptance & Tests: Enforces `artist_cooldown_tracks` spacing with graceful fallback if eligible pool narrows.
   - Commit: `feat(recommender): enforce artist cooldown across history and queue`
-
----
-
-## Week 4 (Days 16–20): Diversity, Exploration, Explanations & Preference Drift
 
 - [ ] **Day 16 — Intra-List Diversity Re-Ranking (MMR Penalty)**
   - Deliverables: Sequential diversity penalty in `src/adaptive_music/recommender/engine.py`; `tests/unit/test_diversity_reranking.py`.
@@ -128,14 +130,14 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Acceptance & Tests: Repeated consecutive skips pivot faster than isolated skips without collapsing taste stability.
   - Commit: `feat(modeling): accelerate adaptation on consecutive skip streaks`
 
----
-
-## Week 5 (Days 21–25): Queue Stability, FastAPI Endpoints & Baseline Evaluator
-
 - [ ] **Day 21 — Queue Lock Window & Transition Smoothness Diagnostics**
   - Deliverables: Optional top-*N* queue lock + tempo/energy transition smoothness metric in `src/adaptive_music/recommender/engine.py`; `tests/unit/test_queue_stability.py`.
   - Acceptance & Tests: Locked items stay fixed at queue front; smoothness metric is deterministic.
   - Commit: `feat(recommender): support queue lock window and transition smoothness metrics`
+
+---
+
+## Week 4 (Days 22–28): FastAPI Endpoints, Listener Simulation & Evaluation Metrics
 
 - [ ] **Day 22 — FastAPI App Scaffold, Health Check & Catalog Listing**
   - Deliverables: `src/adaptive_music/api/schemas.py`, `src/adaptive_music/api/app.py` (`GET /health`, `GET /tracks`); `tests/integration/test_api_catalog.py`.
@@ -157,10 +159,6 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Acceptance & Tests: Uses identical catalog, exclusion, and artist-cooldown constraints while keeping seed taste static.
   - Commit: `feat(evaluation): add non-adaptive baseline recommender for comparison`
 
----
-
-## Week 6 (Days 26–30): Unbiased Simulation, Integration Testing & Review
-
 - [ ] **Day 26 — Unbiased Synthetic Listener Persona**
   - Deliverables: `SimulatedListener` and `MoodPhase` in `src/adaptive_music/evaluation/simulator.py`; `tests/evaluation/test_listener_persona.py`.
   - Acceptance & Tests: Deterministic listener reactions driven strictly by latent audio+genre alignment with zero artificial tuning or target-mood reward hacks.
@@ -175,6 +173,10 @@ Schedule: **6 calendar weeks × 5 development days per week = 30 development day
   - Deliverables: `src/adaptive_music/evaluation/__main__.py`; `tests/evaluation/test_eval_cli.py`.
   - Acceptance & Tests: Prints side-by-side Adaptive vs. Non-Adaptive benchmark results cleanly with exit code `0`.
   - Commit: `feat(evaluation): add CLI runner for adaptive vs baseline benchmark report`
+
+---
+
+## Days 29–30: Integration Testing, Documentation & Review
 
 - [ ] **Day 29 — Comprehensive End-to-End Integration Test Suite**
   - Deliverables: `tests/integration/test_api_e2e.py`.
