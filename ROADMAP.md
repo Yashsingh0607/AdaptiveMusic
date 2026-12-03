@@ -27,17 +27,17 @@ Remote: `origin` (`https://github.com/Yashsingh0607/AdaptiveMusic.git`)
   - Acceptance & Tests: Config defaults, nested env overrides, and bounds validation pass in `pytest`; `ruff check` and `ruff format --check` pass.
   - Commit: `chore: establish project foundation, roadmap, and configuration`
 
-- [x] **Day 2 — Core Audio Features & Track Domain Models** *(Pending review & commit)*
+- [x] **Day 2 — Core Audio Features & Track Domain Models** *(Commit: `618b03c`)*
   - Deliverables: `AudioFeatures` and `Track` in `src/adaptive_music/domain/models.py`; `tests/unit/test_domain_models.py`.
   - Acceptance & Tests: Musical bounds enforced (`tempo`, `0.0–1.0` audio attributes, `duration_seconds > 0`); invalid payloads rejected.
   - Commit: `feat(domain): add AudioFeatures and Track models with validation`
 
-- [ ] **Day 3 — Deterministic 200-Track Synthetic Catalog Generator** *(Next)*
+- [x] **Day 3 — Deterministic 200-Track Synthetic Catalog Generator** *(Pending review & commit)*
   - Deliverables: `src/adaptive_music/catalog/synthetic.py` (8 genre/mood clusters, correlated audio features, multiple artists, deterministic seed); `tests/unit/test_synthetic_catalog.py`.
   - Acceptance & Tests: Reproducible across runs, `200` unique tracks, realistic cluster distributions.
   - Commit: `feat(catalog): implement deterministic 200-track synthetic catalog`
 
-- [ ] **Day 4 — In-Memory Track Catalog Repository**
+- [ ] **Day 4 — In-Memory Track Catalog Repository** *(Next)*
   - Deliverables: `TrackCatalog` in `src/adaptive_music/catalog/repository.py`; `tests/unit/test_catalog_repository.py`.
   - Acceptance & Tests: Lookup by ID, filtering by genre/mood/artist, deterministic vocabularies.
   - Commit: `feat(catalog): add in-memory TrackCatalog repository and filtering`
