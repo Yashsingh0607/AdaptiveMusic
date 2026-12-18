@@ -17,9 +17,9 @@ def test_default_settings_load_cleanly() -> None:
     assert settings.artist_cooldown_tracks == 3
 
     assert settings.feedback_weights.like > 0
-    assert settings.feedback_weights.complete > 0
-    assert settings.feedback_weights.early_skip < 0
-    assert settings.feedback_weights.dislike < 0
+    assert settings.feedback_weights.replay > 0
+    assert settings.feedback_weights.completion > 0
+    assert settings.feedback_weights.skip < 0
 
     assert settings.scoring_weights.similarity_weight > 0
     assert settings.scoring_weights.exploration_weight >= 0
@@ -52,7 +52,7 @@ def test_invalid_settings_raise_validation_error() -> None:
         AdaptiveMusicSettings(scoring_weights={"similarity_weight": -0.1})
 
     with pytest.raises(ValidationError):
-        AdaptiveMusicSettings(feedback_weights={"early_skip": 0.5})
+        AdaptiveMusicSettings(feedback_weights={"skip": 0.5})
 
     with pytest.raises(ValidationError):
         AdaptiveMusicSettings(short_term_session={"learning_rate": 0.0})

@@ -37,17 +37,17 @@ Remote: `origin` (`https://github.com/Yashsingh0607/AdaptiveMusic.git`)
   - Acceptance & Tests: Reproducible across runs, `200` unique tracks, realistic cluster distributions.
   - Commit: `feat(catalog): implement deterministic 200-track synthetic catalog`
 
-- [x] **Day 4 — In-Memory Track Catalog Repository** *(Pending review & commit)*
+- [x] **Day 4 — In-Memory Track Catalog Repository** *(Commit: `e3232d5`)*
   - Deliverables: `TrackCatalog` in `src/adaptive_music/catalog/repository.py`; `tests/unit/test_catalog_repository.py`.
   - Acceptance & Tests: Lookup by ID, filtering by genre/mood, insertion order, duplicate rejection, immutable returned views.
-  - Commit: `feat(catalog): add in-memory TrackCatalog repository and filtering`
+  - Commit: `feat(catalog): add in-memory track repository`
 
-- [ ] **Day 5 — Feedback Event Schema & Configurable Weight Resolution** *(Next)*
-  - Deliverables: `FeedbackType`, `FeedbackEvent`, and weight resolver in `src/adaptive_music/domain/models.py`; `tests/unit/test_feedback_models.py`.
-  - Acceptance & Tests: Supports `like`, `complete`, `neutral_skip`, `early_skip`, `dislike` plus optional `listened_seconds` and `completion_ratio`.
+- [x] **Day 5 — Feedback Event Schema & Configurable Weight Resolution** *(Pending review & commit)*
+  - Deliverables: `FeedbackType` (`like`, `skip`, `replay`, `completion`) and `FeedbackEvent` in `src/adaptive_music/domain/models.py`; `resolve_feedback_weight` in `src/adaptive_music/domain/feedback.py`; centralized `FeedbackWeightsConfig` in `src/adaptive_music/config.py`; `tests/unit/test_feedback_models.py`.
+  - Acceptance & Tests: Validated event schema, centralized positive/negative weight resolution, rejection of unsupported types.
   - Commit: `feat(domain): add feedback event schema and configurable weight resolution`
 
-- [ ] **Day 6 — Short-Term Session State & Queue Item Schemas**
+- [ ] **Day 6 — Short-Term Session State & Queue Item Schemas** *(Next)*
   - Deliverables: `ScoreBreakdown`, `QueueItem`, `SessionState` in `src/adaptive_music/domain/models.py`; `tests/unit/test_session_models.py`.
   - Acceptance & Tests: Separate score terms (`similarity`, `exploration`, `diversity_penalty`, `final_score`); short-term history isolated from any long-term user profile.
   - Commit: `feat(domain): add short-term session state and score breakdown schemas`

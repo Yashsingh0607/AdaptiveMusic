@@ -53,8 +53,8 @@ Branch: `feat/milestone-1-core`
 
 ## Day 4 — In-Memory Track Catalog Repository
 - **Date:** 2026-12-19
-- **Status:** Implemented (pending review & commit)
-- **Commit:** `feat(catalog): add in-memory TrackCatalog repository and filtering` *(pending commit)*
+- **Status:** Completed
+- **Commit:** `e3232d5` — `feat(catalog): add in-memory track repository`
 - **Summary & Deliverables:**
   - Implemented `TrackCatalog` in [src/adaptive_music/catalog/repository.py](src/adaptive_music/catalog/repository.py) and exported it from [src/adaptive_music/catalog/__init__.py](src/adaptive_music/catalog/__init__.py).
   - Backed the repository with an insertion-ordered `dict[str, Track]` keyed on `track_id`, raising `ValueError` on duplicate IDs and exposing `get`, `get_all`, `get_by_genre`, `get_by_mood`, and `__len__` with immutable `tuple` return values.
@@ -63,3 +63,19 @@ Branch: `feat/milestone-1-core`
   - `pytest`: 59 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py`).
   - `ruff check src tests`: all checks passed.
   - `ruff format --check src tests`: 16 files already formatted.
+
+---
+
+## Day 5 — Feedback Event Schema & Configurable Weight Resolution
+- **Date:** 2026-12-19
+- **Status:** Implemented (pending review & commit)
+- **Commit:** `feat(domain): add feedback event schema and configurable weight resolution` *(pending commit)*
+- **Summary & Deliverables:**
+  - Added `FeedbackType` (`like`, `skip`, `replay`, `completion`) and immutable `FeedbackEvent` (`track_id`, `event_type`, UTC `timestamp`, optional `session_id`) to [src/adaptive_music/domain/models.py](src/adaptive_music/domain/models.py).
+  - Added `resolve_feedback_weight` in [src/adaptive_music/domain/feedback.py](src/adaptive_music/domain/feedback.py) and re-exported Day 5 contracts from [src/adaptive_music/domain/__init__.py](src/adaptive_music/domain/__init__.py).
+  - Aligned `FeedbackWeightsConfig` in [src/adaptive_music/config.py](src/adaptive_music/config.py) to centralized defaults (`like=1.0`, `replay=0.8`, `completion=0.6`, `skip=-0.5`) with strict sign/range validation, updating [tests/unit/test_config.py](tests/unit/test_config.py).
+  - Added 33 unit tests in [tests/unit/test_feedback_models.py](tests/unit/test_feedback_models.py) covering valid construction, immutability, missing/invalid fields, weight signs and ordering, centralized overrides, unsupported event rejection, and config bounds.
+- **Verification:**
+  - `pytest`: 92 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py` + `test_feedback_models.py`).
+  - `ruff check src tests`: all checks passed.
+  - `ruff format --check src tests`: 18 files already formatted.

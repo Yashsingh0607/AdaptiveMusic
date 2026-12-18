@@ -1,11 +1,15 @@
 """Core domain models for AdaptiveMusic.
 
 Day 2 implements the foundational immutable track contracts: ``AudioFeatures``
-and ``Track``. Additional domain models (feedback events, session state, and
-queue entries) will be added on their scheduled roadmap days.
+and ``Track``. Day 5 adds ``FeedbackType`` and ``FeedbackEvent``. Additional
+domain models (session state and queue entries) will be added on their
+scheduled roadmap days.
 """
 
-from pydantic import BaseModel, ConfigDict, Field
+from datetime import UTC, datetime
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class AudioFeatures(BaseModel):
@@ -72,3 +76,39 @@ class Track(BaseModel):
         description="Track playback duration in seconds (> 0).",
     )
     audio_features: AudioFeatures
+
+
+class FeedbackType(StrEnum):
+    """Supported listener feedback actions on a track."""
+
+    LIKE = "like"
+    SKIP = "skip"
+    REPLAY = "replay"
+    COMPLETION = "completion"
+
+
+class FeedbackEvent(BaseModel):
+    """Immutable record describing a listener's feedback action on a track."""
+
+    model_config = ConfigDict(frozen=True, str_strip_whitespace=True)
+
+    track_id: str = Field(min_length=1, max_length=64)
+    event_type: FeedbackType
+    timestamp: datetime = Field(
+        default_factory=lambda: datetime.now(UTC),
+        description="UTC timestamp when the feedback event occurred.",
+    )
+    session_id: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+        description="Optional session identifier associated with the event.",
+    )
+
+    @field_validator("timestamp")
+    @classmethod
+    def _ensure_utc_timestamp(cls, value: datetime) -> datetime:
+        """Require timezone-aware timestamps and normalize them to UTC."""
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("timestamp must be timezone-aware.")
+        return value.astimezone(UTC)

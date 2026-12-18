@@ -10,22 +10,18 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class FeedbackWeightsConfig(BaseModel):
-    """Configurable weights for listener feedback events.
+    """Configurable preference weights for listener feedback event types.
 
-    Positive values pull the short-term session taste vector toward a track's
-    features; negative values push it away. Completion thresholds are included
-    so future milestones can scale update strength by listening duration and
-    completion percentage without changing the configuration contract.
+    Positive values pull short-term session preferences toward a track's
+    features; negative values push preferences away. Keeping these weights
+    centralized allows tuning without changing domain or modeling logic, and
+    keeps future extensions (such as completion-ratio scaling) decoupled.
     """
 
-    like: float = Field(default=1.0, ge=0.0, le=2.0)
-    complete: float = Field(default=0.6, ge=0.0, le=2.0)
-    neutral_skip: float = Field(default=-0.15, ge=-2.0, le=0.0)
-    early_skip: float = Field(default=-0.65, ge=-2.0, le=0.0)
-    dislike: float = Field(default=-1.0, ge=-2.0, le=0.0)
-
-    early_skip_completion_threshold: float = Field(default=0.30, gt=0.0, lt=1.0)
-    complete_completion_threshold: float = Field(default=0.85, gt=0.0, le=1.0)
+    like: float = Field(default=1.0, gt=0.0, le=2.0)
+    replay: float = Field(default=0.8, gt=0.0, le=2.0)
+    completion: float = Field(default=0.6, gt=0.0, le=2.0)
+    skip: float = Field(default=-0.5, ge=-2.0, lt=0.0)
 
 
 class ScoringWeightsConfig(BaseModel):
