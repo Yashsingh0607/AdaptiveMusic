@@ -38,8 +38,8 @@ Branch: `feat/milestone-1-core`
 
 ## Day 3 — Deterministic 200-Track Synthetic Catalog Generator
 - **Date:** 2026-12-04
-- **Status:** Implemented (pending review & commit)
-- **Commit:** `feat(catalog): implement deterministic 200-track synthetic catalog` *(pending commit)*
+- **Status:** Completed
+- **Commit:** `1bdb629` — `feat(catalog): implement deterministic 200-track synthetic catalog`
 - **Summary & Deliverables:**
   - Implemented `CLUSTER_ARCHETYPES` (8 genre/mood clusters, 4 artists each = 32 artists) and `generate_synthetic_catalog(count=200, seed=42)` in [src/adaptive_music/catalog/synthetic.py](src/adaptive_music/catalog/synthetic.py), re-exported via [src/adaptive_music/catalog/__init__.py](src/adaptive_music/catalog/__init__.py).
   - Used an isolated `random.Random(seed)` PRNG with cluster-level archetypes plus shared latent intensity/groove factors so audio features stay valid, deterministic, and genuinely correlated across clusters (`corr(tempo, energy) ≈ +0.83`, `corr(energy, acousticness) ≈ -0.82`).
@@ -48,3 +48,18 @@ Branch: `feat/milestone-1-core`
   - `pytest`: 52 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py`).
   - `ruff check src tests`: all checks passed.
   - `ruff format --check src tests`: 14 files already formatted.
+
+---
+
+## Day 4 — In-Memory Track Catalog Repository
+- **Date:** 2026-12-19
+- **Status:** Implemented (pending review & commit)
+- **Commit:** `feat(catalog): add in-memory TrackCatalog repository and filtering` *(pending commit)*
+- **Summary & Deliverables:**
+  - Implemented `TrackCatalog` in [src/adaptive_music/catalog/repository.py](src/adaptive_music/catalog/repository.py) and exported it from [src/adaptive_music/catalog/__init__.py](src/adaptive_music/catalog/__init__.py).
+  - Backed the repository with an insertion-ordered `dict[str, Track]` keyed on `track_id`, raising `ValueError` on duplicate IDs and exposing `get`, `get_all`, `get_by_genre`, `get_by_mood`, and `__len__` with immutable `tuple` return values.
+  - Added 7 unit tests in [tests/unit/test_catalog_repository.py](tests/unit/test_catalog_repository.py) covering empty initialization, multi-track lookup, insertion order, genre/mood filtering, duplicate rejection, generator inputs, and immutability.
+- **Verification:**
+  - `pytest`: 59 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py`).
+  - `ruff check src tests`: all checks passed.
+  - `ruff format --check src tests`: 16 files already formatted.

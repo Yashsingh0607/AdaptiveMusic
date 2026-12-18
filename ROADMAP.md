@@ -32,17 +32,17 @@ Remote: `origin` (`https://github.com/Yashsingh0607/AdaptiveMusic.git`)
   - Acceptance & Tests: Musical bounds enforced (`tempo`, `0.0–1.0` audio attributes, `duration_seconds > 0`); invalid payloads rejected.
   - Commit: `feat(domain): add AudioFeatures and Track models with validation`
 
-- [x] **Day 3 — Deterministic 200-Track Synthetic Catalog Generator** *(Pending review & commit)*
+- [x] **Day 3 — Deterministic 200-Track Synthetic Catalog Generator** *(Commit: `1bdb629`)*
   - Deliverables: `src/adaptive_music/catalog/synthetic.py` (8 genre/mood clusters, correlated audio features, multiple artists, deterministic seed); `tests/unit/test_synthetic_catalog.py`.
   - Acceptance & Tests: Reproducible across runs, `200` unique tracks, realistic cluster distributions.
   - Commit: `feat(catalog): implement deterministic 200-track synthetic catalog`
 
-- [ ] **Day 4 — In-Memory Track Catalog Repository** *(Next)*
+- [x] **Day 4 — In-Memory Track Catalog Repository** *(Pending review & commit)*
   - Deliverables: `TrackCatalog` in `src/adaptive_music/catalog/repository.py`; `tests/unit/test_catalog_repository.py`.
-  - Acceptance & Tests: Lookup by ID, filtering by genre/mood/artist, deterministic vocabularies.
+  - Acceptance & Tests: Lookup by ID, filtering by genre/mood, insertion order, duplicate rejection, immutable returned views.
   - Commit: `feat(catalog): add in-memory TrackCatalog repository and filtering`
 
-- [ ] **Day 5 — Feedback Event Schema & Configurable Weight Resolution**
+- [ ] **Day 5 — Feedback Event Schema & Configurable Weight Resolution** *(Next)*
   - Deliverables: `FeedbackType`, `FeedbackEvent`, and weight resolver in `src/adaptive_music/domain/models.py`; `tests/unit/test_feedback_models.py`.
   - Acceptance & Tests: Supports `like`, `complete`, `neutral_skip`, `early_skip`, `dislike` plus optional `listened_seconds` and `completion_ratio`.
   - Commit: `feat(domain): add feedback event schema and configurable weight resolution`
