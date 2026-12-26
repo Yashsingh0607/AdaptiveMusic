@@ -42,17 +42,17 @@ Remote: `origin` (`https://github.com/Yashsingh0607/AdaptiveMusic.git`)
   - Acceptance & Tests: Lookup by ID, filtering by genre/mood, insertion order, duplicate rejection, immutable returned views.
   - Commit: `feat(catalog): add in-memory track repository`
 
-- [x] **Day 5 — Feedback Event Schema & Configurable Weight Resolution** *(Pending review & commit)*
+- [x] **Day 5 — Feedback Event Schema & Configurable Weight Resolution** *(Commit: `5bd64a5`)*
   - Deliverables: `FeedbackType` (`like`, `skip`, `replay`, `completion`) and `FeedbackEvent` in `src/adaptive_music/domain/models.py`; `resolve_feedback_weight` in `src/adaptive_music/domain/feedback.py`; centralized `FeedbackWeightsConfig` in `src/adaptive_music/config.py`; `tests/unit/test_feedback_models.py`.
   - Acceptance & Tests: Validated event schema, centralized positive/negative weight resolution, rejection of unsupported types.
-  - Commit: `feat(domain): add feedback event schema and configurable weight resolution`
+  - Commit: `feat(domain): add feedback events and configurable weights`
 
-- [ ] **Day 6 — Short-Term Session State & Queue Item Schemas** *(Next)*
+- [x] **Day 6 — Short-Term Session State & Queue Item Schemas** *(Pending review & commit)*
   - Deliverables: `ScoreBreakdown`, `QueueItem`, `SessionState` in `src/adaptive_music/domain/models.py`; `tests/unit/test_session_models.py`.
-  - Acceptance & Tests: Separate score terms (`similarity`, `exploration`, `diversity_penalty`, `final_score`); short-term history isolated from any long-term user profile.
+  - Acceptance & Tests: Separate score terms (`similarity`, `exploration`, `diversity_penalty`, `final_score`); short-term history isolated from any long-term user profile; validated UTC timestamps, `taste_vector`, and contiguous 1-based `upcoming_queue`.
   - Commit: `feat(domain): add short-term session state and score breakdown schemas`
 
-- [ ] **Day 7 — In-Memory Short-Term Session Store**
+- [ ] **Day 7 — In-Memory Short-Term Session Store** *(Next)*
   - Deliverables: `SessionStore` in `src/adaptive_music/state/session_store.py`; `tests/unit/test_session_store.py`.
   - Acceptance & Tests: Session isolation, missing-session error handling, event history & recent artist tracking.
   - Commit: `feat(state): implement in-memory short-term session store`

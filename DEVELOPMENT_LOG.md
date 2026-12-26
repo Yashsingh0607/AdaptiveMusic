@@ -68,8 +68,8 @@ Branch: `feat/milestone-1-core`
 
 ## Day 5 — Feedback Event Schema & Configurable Weight Resolution
 - **Date:** 2026-12-19
-- **Status:** Implemented (pending review & commit)
-- **Commit:** `feat(domain): add feedback event schema and configurable weight resolution` *(pending commit)*
+- **Status:** Completed
+- **Commit:** `5bd64a5` — `feat(domain): add feedback events and configurable weights`
 - **Summary & Deliverables:**
   - Added `FeedbackType` (`like`, `skip`, `replay`, `completion`) and immutable `FeedbackEvent` (`track_id`, `event_type`, UTC `timestamp`, optional `session_id`) to [src/adaptive_music/domain/models.py](src/adaptive_music/domain/models.py).
   - Added `resolve_feedback_weight` in [src/adaptive_music/domain/feedback.py](src/adaptive_music/domain/feedback.py) and re-exported Day 5 contracts from [src/adaptive_music/domain/__init__.py](src/adaptive_music/domain/__init__.py).
@@ -79,3 +79,19 @@ Branch: `feat/milestone-1-core`
   - `pytest`: 92 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py` + `test_feedback_models.py`).
   - `ruff check src tests`: all checks passed.
   - `ruff format --check src tests`: 18 files already formatted.
+
+---
+
+## Day 6 — Short-Term Session State & Queue Item Schemas
+- **Date:** 2026-12-27
+- **Status:** Implemented (pending review & commit)
+- **Commit:** `feat(domain): add short-term session state and score breakdown schemas` *(pending commit)*
+- **Summary & Deliverables:**
+  - Added immutable `ScoreBreakdown`, `QueueItem`, and short-term `SessionState` models to [src/adaptive_music/domain/models.py](src/adaptive_music/domain/models.py) and exported them from [src/adaptive_music/domain/__init__.py](src/adaptive_music/domain/__init__.py).
+  - Extracted shared `_ensure_utc_timestamp` helper reused across `FeedbackEvent` and `SessionState` (`created_at`, `updated_at`), enforcing `updated_at >= created_at`.
+  - Kept `ScoreBreakdown` decoupled from `ScoringWeightsConfig`, validated `taste_vector` (`None` or non-empty tuple of finite floats without NumPy), allowed overlap between `played_track_ids` and `skipped_track_ids`, and validated `upcoming_queue` for unique track IDs, unique positions, and contiguous 1-based positions.
+  - Added 31 unit tests in [tests/unit/test_session_models.py](tests/unit/test_session_models.py).
+- **Verification:**
+  - `pytest`: 123 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py` + `test_feedback_models.py` + `test_session_models.py`).
+  - `ruff check src tests`: all checks passed.
+  - `ruff format --check src tests`: 19 files already formatted.
