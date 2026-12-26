@@ -47,21 +47,21 @@ Remote: `origin` (`https://github.com/Yashsingh0607/AdaptiveMusic.git`)
   - Acceptance & Tests: Validated event schema, centralized positive/negative weight resolution, rejection of unsupported types.
   - Commit: `feat(domain): add feedback events and configurable weights`
 
-- [x] **Day 6 — Short-Term Session State & Queue Item Schemas** *(Pending review & commit)*
+- [x] **Day 6 — Short-Term Session State & Queue Item Schemas** *(Commit: `2d86fb4`)*
   - Deliverables: `ScoreBreakdown`, `QueueItem`, `SessionState` in `src/adaptive_music/domain/models.py`; `tests/unit/test_session_models.py`.
   - Acceptance & Tests: Separate score terms (`similarity`, `exploration`, `diversity_penalty`, `final_score`); short-term history isolated from any long-term user profile; validated UTC timestamps, `taste_vector`, and contiguous 1-based `upcoming_queue`.
-  - Commit: `feat(domain): add short-term session state and score breakdown schemas`
+  - Commit: `feat(domain): add session state and queue schemas`
 
-- [ ] **Day 7 — In-Memory Short-Term Session Store** *(Next)*
+- [x] **Day 7 — In-Memory Short-Term Session Store** *(Pending review & commit)*
   - Deliverables: `SessionStore` in `src/adaptive_music/state/session_store.py`; `tests/unit/test_session_store.py`.
-  - Acceptance & Tests: Session isolation, missing-session error handling, event history & recent artist tracking.
+  - Acceptance & Tests: Snapshot CRUD (`create`, `get`, `update`, `delete`, `__len__`), snapshot revalidation, `created_at` immutability and monotonic `updated_at`, exact-key lookups, session isolation.
   - Commit: `feat(state): implement in-memory short-term session store`
 
 ---
 
 ## Week 2 (Days 8–14): Feature Vectors, Similarity, Content-Based Recommendations, Adaptive Preferences & Queue Ranking
 
-- [ ] **Day 8 — Continuous Audio Feature Normalization**
+- [ ] **Day 8 — Continuous Audio Feature Normalization** *(Next)*
   - Deliverables: Continuous audio scaler in `src/adaptive_music/modeling/vectorizer.py`; `tests/unit/test_audio_scaling.py`.
   - Acceptance & Tests: Deterministic `[0, 1]` scaling for tempo and musical attributes with no NaN/overflow issues.
   - Commit: `feat(modeling): implement continuous audio feature normalization`

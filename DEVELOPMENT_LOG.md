@@ -84,8 +84,8 @@ Branch: `feat/milestone-1-core`
 
 ## Day 6 — Short-Term Session State & Queue Item Schemas
 - **Date:** 2026-12-27
-- **Status:** Implemented (pending review & commit)
-- **Commit:** `feat(domain): add short-term session state and score breakdown schemas` *(pending commit)*
+- **Status:** Completed
+- **Commit:** `2d86fb4` — `feat(domain): add session state and queue schemas`
 - **Summary & Deliverables:**
   - Added immutable `ScoreBreakdown`, `QueueItem`, and short-term `SessionState` models to [src/adaptive_music/domain/models.py](src/adaptive_music/domain/models.py) and exported them from [src/adaptive_music/domain/__init__.py](src/adaptive_music/domain/__init__.py).
   - Extracted shared `_ensure_utc_timestamp` helper reused across `FeedbackEvent` and `SessionState` (`created_at`, `updated_at`), enforcing `updated_at >= created_at`.
@@ -95,3 +95,19 @@ Branch: `feat/milestone-1-core`
   - `pytest`: 123 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py` + `test_feedback_models.py` + `test_session_models.py`).
   - `ruff check src tests`: all checks passed.
   - `ruff format --check src tests`: 19 files already formatted.
+
+---
+
+## Day 7 — In-Memory Short-Term Session Store
+- **Date:** 2026-12-27
+- **Status:** Implemented (pending review & commit)
+- **Commit:** `feat(state): implement in-memory short-term session store` *(pending commit)*
+- **Summary & Deliverables:**
+  - Implemented `SessionStore` in [src/adaptive_music/state/session_store.py](src/adaptive_music/state/session_store.py) and exported it from [src/adaptive_music/state/__init__.py](src/adaptive_music/state/__init__.py).
+  - Provides `create`, `get`, `update`, `delete`, and `__len__` over a private `dict[str, SessionState]` using exact-key lookups and standard exceptions (`ValueError` on duplicate `create` or violated update lifecycle invariants, `KeyError` on unknown `update`).
+  - Revalidates incoming snapshots via `SessionState.model_validate(session.model_dump())` on both `create` and `update`, and enforces immutable `created_at` and non-decreasing `updated_at` on updates.
+  - Added 11 unit tests in [tests/unit/test_session_store.py](tests/unit/test_session_store.py).
+- **Verification:**
+  - `pytest`: 134 passed (`test_config.py` + `test_domain_models.py` + `test_synthetic_catalog.py` + `test_catalog_repository.py` + `test_feedback_models.py` + `test_session_models.py` + `test_session_store.py`).
+  - `ruff check src tests`: all checks passed.
+  - `ruff format --check src tests`: 21 files already formatted.
